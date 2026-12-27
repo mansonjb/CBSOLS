@@ -223,6 +223,9 @@ export default function DevisRevetementSolPage() {
               </div>
             ))}
           </div>
+          <p style={{ maxWidth: '760px', marginTop: '2.5rem', fontSize: '0.88rem', color: 'var(--muted)', lineHeight: 1.7 }}>
+            Chaque devis est chiffré poste par poste avec des <a href="https://tooolly.com/fr/meilleurs/logiciels-batiment-artisans" style={{ color: 'var(--terra)', textDecoration: 'underline' }}>logiciels spécialisés pour les artisans du bâtiment</a>, puis envoyé rapidement pour que votre chantier démarre sans attente.
+          </p>
         </div>
       </section>
 
