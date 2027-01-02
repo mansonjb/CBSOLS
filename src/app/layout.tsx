@@ -12,7 +12,6 @@ import { AttributionTracker } from '@/components/AttributionTracker'
 import { LangSync } from '@/components/LangSync'
 import { SpeedInsights } from '@vercel/speed-insights/next'
 import { company } from '@/data/company'
-import { avis } from '@/data/avis'
 
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], variable: '--font-sans', display: 'swap', weight: ['400', '500', '600', '700', '800'] })
 const cormorant = Cormorant_Garamond({ subsets: ['latin'], variable: '--font-serif', display: 'swap', weight: ['300', '400'], style: ['normal', 'italic'] })
@@ -72,20 +71,11 @@ export const viewport = {
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  // ⚠️ NE PAS ajouter itemReviewed sur ces Review : ils sont déjà imbriqués
-  // dans le LocalBusiness via le champ `review`. Google rejette l'imbrication
-  // avec itemReviewed (conflit de direction, WNC-10030322).
-  const featuredReviews = avis.slice(0, 5).map((a) => ({
-    '@type': 'Review',
-    author: { '@type': 'Person', name: a.name },
-    reviewBody: a.text,
-    reviewRating: {
-      '@type': 'Rating',
-      ratingValue: '5',
-      bestRating: '5',
-    },
-  }))
-
+  // Avis visibles côté utilisateur via AvisSlider. On NE balise PAS les avis
+  // individuels (review[]) dans le JSON-LD : combinés à l'aggregateRating sur
+  // la même entité, Google les lit comme « plusieurs notes cumulées » et
+  // rejette le rich result (GSC « L'avis contient plusieurs notes cumulées »).
+  // Une seule note par entité = aggregateRating seul.
   const jsonLd = {
     '@context': 'https://schema.org',
     '@graph': [
@@ -175,7 +165,6 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           reviewCount: '41',
           bestRating: '5',
         },
-        review: featuredReviews,
         employee: { '@id': 'https://cbsols.fr/#valentin' },
         knowsAbout: ['Moquette professionnelle', 'Sol PVC', 'LVT', 'Tapis sur mesure', 'Moquette hôtelière', 'Sol PVC cuisine professionnelle', 'Revêtement de sol ERP'],
         hasCredential: [
